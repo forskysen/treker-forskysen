@@ -479,7 +479,7 @@ var LS_FLAG='cloud_beta',LS_LINK='habits_cloud_link',LS_BK='habits_backup_v1',LS
 var UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,DATE=/^\d{4}-\d{2}-\d{2}$/,UNCH={};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 try{var qp=new URLSearchParams(location.search);if(qp.has('cloud')){ls(LS_FLAG,qp.get('cloud')==='0'?'0':'1');qp.delete('cloud');var qs=qp.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}}catch(e){}
-function cloudOn(){return ls(LS_FLAG)==='1'}
+function cloudOn(){return ls(LS_FLAG)!=='0'}   // включено по умолчанию; ?cloud=0 отключает, ?cloud=1 включает обратно
 window.cloudOn=cloudOn;
 var cloud={cl:null,session:null,busy:false,msg:'',stat:'',resolve:null,dirty:false,pushing:false,pulling:false,again:false,err:'',retry:0,last:0};
 var BACK=location.origin+location.pathname;
@@ -787,7 +787,7 @@ function cloudChanged(){if(typeof view!=='undefined'&&view==='settings'&&!docume
 function setMsg(t,bad){cloud.msg=t;var m=document.getElementById('cl-msg');if(m){m.textContent=t;m.style.color=bad?'#ff453a':'var(--mut)'}}
 window.accountHTML=function(){
 if(!cloudOn())return'';
-var h="<div class='panel'><h3>Аккаунт · бета</h3>";
+var h="<div class='panel'><h3>Аккаунт</h3>";
 if(!cloud.cl)return h+"<div class='hint' style='margin:0'>Облако недоступно: не загрузилась библиотека входа. Проверьте интернет и обновите страницу.</div></div>";
 var u=cloud.session&&cloud.session.user;
 if(!u){return h+"<div class='hint' style='margin:0 0 10px'>Сейчас данные хранятся только на этом устройстве. Войдите, чтобы сохранить их в облаке.</div><button class='btn' data-cl='google'>Войти через Google</button><div class='cl-or'>или по e-mail</div><input type='email' id='cl-mail' placeholder='you@example.com' autocomplete='email' inputmode='email'><button class='btn alt' data-cl='mail'>Получить ссылку на почту</button><div class='hint'>Ссылку из письма откройте в этом же браузере.</div><div class='consent'>Входя, вы соглашаетесь с <a href='terms.html' target='_blank' rel='noopener'>Условиями использования</a> и <a href='privacy.html' target='_blank' rel='noopener'>Политикой конфиденциальности</a>.</div><div class='msg' id='cl-msg' role='status'>"+esc(cloud.msg)+"</div></div>"}
