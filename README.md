@@ -1,16 +1,16 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:134e4a,100:0284c7&height=180&section=header&text=Привычки&fontSize=52&fontColor=f8fafc&animation=fadeIn&fontAlignY=38&desc=Offline-first%20PWA%20Habit%20Tracker%20%7C%20Zero%20Backend%20%7C%20GSAP&descAlignY=62&descSize=16&descColor=cbd5e1" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:134e4a,100:0284c7&height=180&section=header&text=Привычки&fontSize=52&fontColor=f8fafc&animation=fadeIn&fontAlignY=38&desc=Offline-first%20PWA%20Habit%20Tracker%20%7C%20Optional%20Cloud%20%7C%20GSAP&descAlignY=62&descSize=16&descColor=cbd5e1" width="100%" />
 
   <p>
     <img src="https://img.shields.io/badge/PWA-Ready-0f172a?style=for-the-badge&logo=pwa&logoColor=38BDF8" alt="PWA Ready" />
-    <img src="https://img.shields.io/badge/Storage-Local%20First-0f172a?style=for-the-badge&logo=googlechrome&logoColor=22D3EE" alt="Local First" />
+    <img src="https://img.shields.io/badge/Storage-Local%20%2B%20Optional%20Cloud-0f172a?style=for-the-badge&logo=googlechrome&logoColor=22D3EE" alt="Local + Optional Cloud" />
     <img src="https://img.shields.io/badge/Animations-GSAP-0f172a?style=for-the-badge&logo=greensock&logoColor=88CE02" alt="GSAP" />
-    <img src="https://img.shields.io/badge/Backend-None-0f172a?style=for-the-badge&logo=shields&logoColor=94A3B8" alt="No Backend" />
+    <img src="https://img.shields.io/badge/Setup-Zero%20Build-0f172a?style=for-the-badge&logo=shields&logoColor=94A3B8" alt="Zero Build" />
   </p>
 
   <p>
     <strong>Трекер привычек, который работает прямо в браузере и ставится на телефон или компьютер как приложение.</strong><br />
-    Никаких аккаунтов, серверов и сборки — все данные остаются локально на твоём устройстве.
+    По умолчанию всё хранится локально на устройстве — при желании можно подключить облачное хранилище.
   </p>
 </div>
 
@@ -25,10 +25,10 @@
 | 💡 **Идеи и задачи** | Бэклог «что хочется попробовать» с авто-подсказкой случайной задачи раз в `1–2`, `2–3` или `4–6` дней |
 | 🎨 **Кастомизация иконок** | Любой эмодзи, пак из **40 готовых иконок** или своя картинка-стикер |
 | 📊 **Статистика и серии** | Выполнение за 7 дней, текущие/лучшие серии и процент успеха за 30 дней |
+| ☁️ **Хранение и бэкап** | Локальное хранение на устройстве по умолчанию, опциональное облачное хранилище и экспорт/импорт данных текстом в *Настройках* |
 | ⚡ **Плавность и контроль** | Анимации на **GSAP** (можно отключить в *Настройках*), горячие клавиши и боковое меню на десктопе |
 | 📱 **Любые экраны и темы** | Адаптив под телефон, планшет и ПК; светлая и тёмная темы с учётом системных настроек |
 | 🔌 **Офлайн и PWA** | Работа без интернета и установка на главный экран / рабочий стол как нативное приложение |
-| 💾 **Бэкап данных** | Быстрый экспорт и импорт всех данных текстом прямо в *Настройках* |
 
 ---
 
@@ -36,10 +36,10 @@
 
 1. Открой проект в браузере (или перейди на задеплоенную страницу).
 2. Нажми **«Установить» / «На экран Домой»** в меню браузера, чтобы закрепить приложение как PWA.
-3. Создай первую привычку, настрой расписание и отслеживай прогресс без привязки к облаку.
+3. Начни пользоваться локально сразу или подключи облачное хранилище / сделай резервную копию в *Настройках*.
 
 ---
 
-## 🔒 Приватность
+## 🔒 Данные и приватность
 
-Вся информация хранится локально в браузере пользователя. Данные не уходят на сторонние серверы и не требуют регистрации.
+Основной режим работает локально на твоём устройстве без обязательной регистрации. Подключение облачного хранилища и текстовый экспорт/импорт доступны по твоему выбору.
