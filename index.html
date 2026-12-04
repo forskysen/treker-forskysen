@@ -175,6 +175,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .cdot::after{content:"";position:absolute;right:9px;bottom:10px;width:10px;height:10px;border-radius:50%;background:#34c759;border:2px solid var(--bg)}
 .cdot.s-pend::after{background:#ff9f0a}
 .cdot.s-err::after{background:#ff453a}
+.links{display:flex;flex-direction:column;gap:10px}
+.links a{color:var(--acc);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.consent{color:var(--mut);font-size:13px;margin-top:12px}
+.consent a{color:var(--acc)}
 input[type=email]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:17px}
 </style></head>
 <body>
@@ -317,7 +322,7 @@ var tt=0;for(var j=-29;j<=0;j++){var kj=key(addDays(today,j));if(due(x,kj)){tt++
 h+='<div class="srow" style="--c:'+x.color+'"><div class="ic" style="font-size:26px">'+icoOf(x)+'</div><div class="m"><b>'+esc(x.name)+'</b><span>🔥 серия: '+streak(x)+' дн.</span><div class="dots">'+dots+'</div></div><div class="p">'+(tt?Math.round(c/tt*100):0)+'%<div style="font-size:11px;color:var(--mut);font-weight:400">30 дней</div></div></div>'});
 return h+'</div></div>'}
 function settingsHTML(){
-return'<div class="top"><span style="width:44px"></span><h1>Настройки</h1><span style="width:44px"></span></div><div class="sec">'+(typeof accountHTML==='function'?accountHTML():'')+'<div class="panel"><h3>Анимации</h3><div class="seg"><button class="'+(animOff()?'':'on')+'" data-anim="on">Включены</button><button class="'+(animOff()?'on':'')+'" data-anim="off">Выключены</button></div></div><div class="panel"><h3>Перенос данных</h3><div style="color:var(--mut);font-size:14px;margin-bottom:10px">Данные хранятся только в этом браузере. Скопируй текст ниже, чтобы сохранить копию, или вставь свой и нажми «Загрузить».</div><textarea id="bk">'+esc(JSON.stringify({habits:S.habits,log:S.log,ideas:S.ideas,pick:S.pick,freq:S.freq,next:S.next}))+'</textarea><button class="btn" data-imp="1">Загрузить из текста</button><button class="btn alt" data-reset="1">Сбросить всё</button></div></div>'}
+return'<div class="top"><span style="width:44px"></span><h1>Настройки</h1><span style="width:44px"></span></div><div class="sec">'+(typeof accountHTML==='function'?accountHTML():'')+'<div class="panel"><h3>Анимации</h3><div class="seg"><button class="'+(animOff()?'':'on')+'" data-anim="on">Включены</button><button class="'+(animOff()?'on':'')+'" data-anim="off">Выключены</button></div></div><div class="panel"><h3>Перенос данных</h3><div style="color:var(--mut);font-size:14px;margin-bottom:10px">Данные хранятся только в этом браузере. Скопируй текст ниже, чтобы сохранить копию, или вставь свой и нажми «Загрузить».</div><textarea id="bk">'+esc(JSON.stringify({habits:S.habits,log:S.log,ideas:S.ideas,pick:S.pick,freq:S.freq,next:S.next}))+'</textarea><button class="btn" data-imp="1">Загрузить из текста</button><button class="btn alt" data-reset="1">Сбросить всё</button></div><div class="panel"><h3>Документы</h3><div class="links"><a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="terms.html" target="_blank" rel="noopener">Условия использования</a></div></div></div>'}
 function openSheet(id){
 edit=id;var h=id?S.habits.find(function(x){return x.id===id}):null;
 form=h?JSON.parse(JSON.stringify(h)):{name:'',emoji:'⭐',color:PAL[1],type:'check',goal:1,sched:{t:'daily'},created:key(today)};
@@ -355,7 +360,7 @@ else{form.id=uid();S.habits.push(form)}
 save();closeSheet();view='habits';render('cards')}
 else if(d.del!==undefined){if(confirm('Удалить привычку и её историю?')){if(S.run&&S.run.id===edit)S.run=null;S.habits=S.habits.filter(function(x){return x.id!==edit});save();closeSheet();render('cards')}}
 else if(d.imp!==undefined){try{var o=JSON.parse($('#bk').value);if(!o.habits||!o.log)throw 0;S={habits:o.habits,log:o.log,run:null,ideas:o.ideas||[],pick:o.pick||{},freq:o.freq||'mid',next:o.next||''};save();alert('Данные загружены');view='habits';render()}catch(x){alert('Не удалось прочитать текст')}}
-else if(d.reset!==undefined){if(confirm('Удалить все привычки и историю?')){S=seed();S.habits=[];S.ideas=[];S.pick={};S.freq='mid';S.next='';save();render()}}
+else if(d.reset!==undefined){if(confirm('Удалить все привычки, идеи и историю? Если вы вошли в аккаунт, они удалятся и из облака.')){S=seed();S.habits=[];S.ideas=[];S.pick={};S.freq='mid';S.next='';save();render()}}
 });
 setInterval(function(){if(!S.run||view!=='habits'||S.run.key!==sel)return;var h=S.habits.find(function(x){return x.id===S.run.id});if(!h)return;var s=document.querySelector('[data-sub='+h.id+']');if(s)s.textContent=sub(h,sel);var r=document.querySelector('[data-act='+h.id+']');if(r&&r.classList.contains('done')!==isDone(h,sel)){render();popRing(h.id,true)}},1000);
 document.addEventListener('pointerdown',function(e){var t=e.target.closest('.ring,.sq,.tab,.day,.btn,.chip,.sw');if(!t||t.classList.contains('run'))return;pressed=t;gsap.to(t,{scale:.9,duration:.12,overwrite:'auto'})});
@@ -499,6 +504,10 @@ function getBackup(){try{return JSON.parse(ls(LS_BK))}catch(e){return null}}
 function loadSnap(){try{var s=JSON.parse(ls(LS_SNAP));return s&&s.h?s:null}catch(e){return null}}
 function saveSnap(s){ls(LS_SNAP,JSON.stringify(s))}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function T(p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej(new Error('нет ответа от сервера'))},ms||20000);Promise.resolve(p).then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
+var DBG='habits_syncdbg';
+function dbg(m){try{var a=JSON.parse(ls(DBG)||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+m);if(a.length>60)a=a.slice(-60);ls(DBG,JSON.stringify(a))}catch(e){}}
+function dbgText(){try{return JSON.parse(ls(DBG)||'[]').join('\n')}catch(e){return''}}
 
 /* ---------- ids: local ids -> uuid ---------- */
 function reid(force){var map={};
@@ -531,13 +540,13 @@ function toHabit(e){var h={id:e.id,name:e.name,emoji:e.emoji,color:e.color,type:
 
 /* ---------- thin API layer (mocked in tests) ---------- */
 var api={
-count:async function(t){var r=await cloud.cl.from(t).select('*',{count:'exact',head:true});if(r.error)throw r.error;return r.count||0},
-all:async function(t,order){var out=[],from=0,step=1000;for(;;){var q=cloud.cl.from(t).select('*');(order||[]).forEach(function(o){q=q.order(o[0],{ascending:o[1]!==false})});var r=await q.range(from,from+step-1);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<step)break;from+=step}return out},
-list:async function(t,cols){var out=[],from=0,step=1000;for(;;){var r=await cloud.cl.from(t).select(cols).order('id').range(from,from+step-1);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<step)break;from+=step}return out},
-byIds:async function(t,ids){var out=[];for(var i=0;i<ids.length;i+=40){var r=await cloud.cl.from(t).select('*').in('id',ids.slice(i,i+40));if(r.error)throw r.error;out=out.concat(r.data)}return out},
-since:async function(t,col,ts){var out=[],from=0,step=1000;for(;;){var r=await cloud.cl.from(t).select('*').gte(col,ts).order(col).order('habit_id').order('day').range(from,from+step-1);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<step)break;from+=step}return out},
-upsert:async function(t,rows,conflict,ret){var out=[];for(var i=0;i<rows.length;i+=500){var q=cloud.cl.from(t).upsert(rows.slice(i,i+500),{onConflict:conflict});if(ret)q=q.select(ret);var r=await q;if(r.error)throw r.error;if(ret)out=out.concat(r.data||[])}return out},
-remove:async function(t,ids){for(var i=0;i<ids.length;i+=40){var r=await cloud.cl.from(t).delete().in('id',ids.slice(i,i+40));if(r.error)throw r.error}}
+count:async function(t){var r=await T(cloud.cl.from(t).select('*',{count:'exact',head:true}));if(r.error)throw r.error;return r.count||0},
+all:async function(t,order){var out=[],from=0,step=1000;for(;;){var q=cloud.cl.from(t).select('*');(order||[]).forEach(function(o){q=q.order(o[0],{ascending:o[1]!==false})});var r=await T(q.range(from,from+step-1));if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<step)break;from+=step}return out},
+list:async function(t,cols){var out=[],from=0,step=1000;for(;;){var r=await T(cloud.cl.from(t).select(cols).order('id').range(from,from+step-1));if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<step)break;from+=step}return out},
+byIds:async function(t,ids){var out=[];for(var i=0;i<ids.length;i+=40){var r=await T(cloud.cl.from(t).select('*').in('id',ids.slice(i,i+40)));if(r.error)throw r.error;out=out.concat(r.data)}return out},
+since:async function(t,col,ts){var out=[],from=0,step=1000;for(;;){var r=await T(cloud.cl.from(t).select('*').gte(col,ts).order(col).order('habit_id').order('day').range(from,from+step-1));if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<step)break;from+=step}return out},
+upsert:async function(t,rows,conflict,ret){var out=[];for(var i=0;i<rows.length;i+=500){var q=cloud.cl.from(t).upsert(rows.slice(i,i+500),{onConflict:conflict});if(ret)q=q.select(ret);var r=await T(q);if(r.error)throw r.error;if(ret)out=out.concat(r.data||[])}return out},
+remove:async function(t,ids){for(var i=0;i<ids.length;i+=40){var r=await T(cloud.cl.from(t).delete().in('id',ids.slice(i,i+40)));if(r.error)throw r.error}}
 };
 
 /* ---------- first sync: upload / download / merge ---------- */
@@ -613,10 +622,11 @@ Object.keys(E).forEach(function(k){if(snap.h[k]!==sigOf(k,E[k])){var t=k.charAt(
 Object.keys(snap.h).forEach(function(k){if(k in E)return;var t=k.charAt(0);if(t==='h')del.h.push(k);else if(t==='i')del.i.push(k);else if(t==='l'){var hid=k.slice(2).split('|')[0];if(E['h:'+hid])up.l.push(k)}});
 return{up:up,del:del}}
 function countOps(d){return d.up.h.length+d.up.i.length+d.up.l.length+(d.up.s?1:0)+d.del.h.length+d.del.i.length}
+function keepSnap(s){if(linkedReady())saveSnap(s)}
 function pendingCount(){var s=loadSnap();if(!s)return 0;return countOps(diffOps(localEntities(),s))}
 function initSnap(){var E=localEntities(),h={};Object.keys(E).forEach(function(k){h[k]=sigOf(k,E[k])});
 saveSnap({uid:cloud.session.user.id,h:h,ts:lastDl.ts||{},logsSince:lastDl.maxLog||EPOCH});lastDl={}}
-function linkedReady(){if(!cloud.cl||!cloud.session||!cloudOn())return false;var l=getLink();return!!l&&l.uid===cloud.session.user.id&&ls(LS_SNAP)!==null}
+function linkedReady(){if(cloud.signingOut||!cloud.cl||!cloud.session||!cloudOn())return false;var l=getLink();return!!l&&l.uid===cloud.session.user.id&&ls(LS_SNAP)!==null}
 
 /* ---------- continuous sync: push ---------- */
 var pt=null,rt=null;
@@ -624,23 +634,25 @@ function schedulePush(d){if(!linkedReady())return;clearTimeout(pt);cloud.dirty=t
 function retryLater(){var ms=[5,15,30,60,120,300][Math.max(0,Math.min(5,(cloud.retry||1)-1))]*1000;clearTimeout(rt);rt=setTimeout(function(){syncNow()},ms)}
 function pushNow(){
 if(!linkedReady())return Promise.resolve();
-if(cloud.pushing){cloud.again=true;return cloud.pushP}
-cloud.pushing=true;setStatus();
+if(cloud.pushing&&Date.now()-(cloud.pushAt||0)<60000){cloud.again=true;return cloud.pushP}
+if(cloud.pushing)dbg('отправка: прошлая зависла, начинаем заново');
+cloud.pushing=true;cloud.pushAt=Date.now();setStatus();
 cloud.pushP=(async function(){
 try{await withLock(async function(){
 reloadS();var m=reid(false);if(Object.keys(m).length)save0();
 var snap=loadSnap();if(!snap||snap.uid!==cloud.session.user.id)return;
 var E=localEntities(),d=diffOps(E,snap);
+if(countOps(d))dbg('отправка: изменений '+countOps(d));
 if(!countOps(d)){cloud.dirty=false;cloud.err='';cloud.last=Date.now();return}
-if(d.up.h.length){var res=await api.upsert('habits',d.up.h.map(function(k){return E[k]}),'id','id,updated_at');(res||[]).forEach(function(r){snap.ts[r.id]=r.updated_at});d.up.h.forEach(function(k){snap.h[k]=sigOf(k,E[k])});saveSnap(snap)}
-if(d.up.i.length){await api.upsert('ideas',d.up.i.map(function(k){return{id:E[k].id,text:E[k].text,done:E[k].done,done_at:E[k].done?new Date().toISOString():null}}),'id');d.up.i.forEach(function(k){snap.h[k]=sigOf(k,E[k])});saveSnap(snap)}
-if(d.up.l.length){await api.upsert('habit_logs',d.up.l.map(function(k){var p=k.slice(2).split('|');return{habit_id:p[0],day:p[1],value:E[k]||0}}),'habit_id,day');d.up.l.forEach(function(k){if(E[k])snap.h[k]=sigOf(k,E[k]);else delete snap.h[k]});saveSnap(snap)}
-if(d.up.s){await api.upsert('user_state',[E.s],'user_id');snap.h.s=sigOf('s',E.s);saveSnap(snap)}
-if(d.del.i.length){await api.remove('ideas',d.del.i.map(function(k){return k.slice(2)}));d.del.i.forEach(function(k){delete snap.h[k]});saveSnap(snap)}
-if(d.del.h.length){await api.remove('habits',d.del.h.map(function(k){return k.slice(2)}));d.del.h.forEach(function(k){var id=k.slice(2);delete snap.h[k];delete snap.ts[id];Object.keys(snap.h).forEach(function(x){if(x.indexOf('l:'+id+'|')===0)delete snap.h[x]})});saveSnap(snap)}
+if(d.up.h.length){var res=await api.upsert('habits',d.up.h.map(function(k){return E[k]}),'id','id,updated_at');(res||[]).forEach(function(r){snap.ts[r.id]=r.updated_at});d.up.h.forEach(function(k){snap.h[k]=sigOf(k,E[k])});keepSnap(snap)}
+if(d.up.i.length){await api.upsert('ideas',d.up.i.map(function(k){return{id:E[k].id,text:E[k].text,done:E[k].done,done_at:E[k].done?new Date().toISOString():null}}),'id');d.up.i.forEach(function(k){snap.h[k]=sigOf(k,E[k])});keepSnap(snap)}
+if(d.up.l.length){await api.upsert('habit_logs',d.up.l.map(function(k){var p=k.slice(2).split('|');return{habit_id:p[0],day:p[1],value:E[k]||0}}),'habit_id,day');d.up.l.forEach(function(k){if(E[k])snap.h[k]=sigOf(k,E[k]);else delete snap.h[k]});keepSnap(snap)}
+if(d.up.s){await api.upsert('user_state',[E.s],'user_id');snap.h.s=sigOf('s',E.s);keepSnap(snap)}
+if(d.del.i.length){await api.remove('ideas',d.del.i.map(function(k){return k.slice(2)}));d.del.i.forEach(function(k){delete snap.h[k]});keepSnap(snap)}
+if(d.del.h.length){await api.remove('habits',d.del.h.map(function(k){return k.slice(2)}));d.del.h.forEach(function(k){var id=k.slice(2);delete snap.h[k];delete snap.ts[id];Object.keys(snap.h).forEach(function(x){if(x.indexOf('l:'+id+'|')===0)delete snap.h[x]})});keepSnap(snap)}
 cloud.last=Date.now();cloud.err='';cloud.retry=0;
-cloud.dirty=countOps(diffOps(localEntities(),snap))>0;if(cloud.dirty)cloud.again=true})}
-catch(e){cloud.err=(e&&e.message)||String(e);cloud.retry=Math.min((cloud.retry||0)+1,6);retryLater()}
+cloud.dirty=countOps(diffOps(localEntities(),snap))>0;if(cloud.dirty)cloud.again=true;dbg('отправка: ок')})}
+catch(e){cloud.err=(e&&e.message)||String(e);dbg('отправка: ОШИБКА '+cloud.err);cloud.retry=Math.min((cloud.retry||0)+1,6);retryLater()}
 finally{cloud.pushing=false;setStatus();if(cloud.again){cloud.again=false;schedulePush(400)}}
 })();
 return cloud.pushP}
@@ -690,11 +702,12 @@ if(act==='adopt'){changed=true;var o=S.log[row.day]=S.log[row.day]||{};if(r===un
 note(k,r,act)});
 snap.logsSince=maxTs;
 if(changed){save0();uiRefresh()}
-saveSnap(snap);return changed}
+keepSnap(snap);return changed}
 function pullNow(){
 if(!linkedReady())return Promise.resolve();
-if(cloud.pulling)return cloud.pullP;
-cloud.pulling=true;setStatus();
+if(cloud.pulling&&Date.now()-(cloud.pullAt||0)<60000)return cloud.pullP;
+if(cloud.pulling)dbg('загрузка: прошлая зависла, начинаем заново');
+cloud.pulling=true;cloud.pullAt=Date.now();setStatus();
 cloud.pullP=(async function(){
 try{await withLock(async function(){
 var snap=loadSnap();if(!snap||snap.uid!==cloud.session.user.id)return;
@@ -705,18 +718,18 @@ var ideasR=await api.all('ideas',[['created_at',false]]);
 var stR=(await api.all('user_state',[['user_id']]))[0];
 var since=snap.logsSince||EPOCH;if(since>EPOCH){var tms=Date.parse(since);if(!isNaN(tms))since=new Date(tms-120000).toISOString()}
 var logsR=await api.since('habit_logs','updated_at',since);
+snap=loadSnap();if(!snap||!linkedReady()){dbg('загрузка: вышли из аккаунта во время загрузки, данные не применены');return}
 reloadS();var m=reid(false);if(Object.keys(m).length)save0();
-snap=loadSnap()||snap;
-applyMerge(snap,list,full,ideasR,stR,logsR);
+var chg=applyMerge(snap,list,full,ideasR,stR,logsR);dbg('загрузка: '+(chg?'применены изменения с другого устройства':'без изменений'));
 cloud.last=Date.now();cloud.err='';cloud.retry=0;
 cloud.dirty=countOps(diffOps(localEntities(),snap))>0;if(cloud.dirty)schedulePush(400)})}
-catch(e){cloud.err=(e&&e.message)||String(e);cloud.retry=Math.min((cloud.retry||0)+1,6);retryLater()}
+catch(e){cloud.err=(e&&e.message)||String(e);dbg('загрузка: ОШИБКА '+cloud.err);cloud.retry=Math.min((cloud.retry||0)+1,6);retryLater()}
 finally{cloud.pulling=false;setStatus()}
 })();
 return cloud.pullP}
 function syncNow(){return pushNow().then(function(){return pullNow()})}
 var lastKick=0;
-function kick(force){if(!linkedReady())return;var now=Date.now();if(!force&&now-lastKick<15000)return;lastKick=now;syncNow()}
+function kick(force,why){if(!linkedReady())return;var now=Date.now();if(!force&&now-lastKick<15000)return;lastKick=now;if(why&&why!=='таймер')dbg('синхронизация: '+why);syncNow()}
 
 /* ---------- first sync (login) ---------- */
 function afterData(){if(view==='habits')render('cards');else render()}
@@ -724,7 +737,7 @@ function resetToSeed(){var f=seed();S.habits=f.habits;S.log={};S.run=null;S.idea
 async function captureMeta(){var l=await api.list('habits','id,updated_at'),g=await api.since('habit_logs','updated_at',EPOCH);lastDl={ts:{},maxLog:EPOCH};l.forEach(function(r){lastDl.ts[r.id]=r.updated_at});g.forEach(function(r){if(r.updated_at>lastDl.maxLog)lastDl.maxLog=r.updated_at})}
 function finishLink(){setLink();initSnap();cloud.dirty=false;cloud.err='';cloud.last=Date.now()}
 async function firstSync(){
-if(cloud.busy||!cloud.session)return;cloud.busy=true;cloudChanged();
+if(cloud.busy||!cloud.session||cloud.signingOut)return;cloud.busy=true;cloudChanged();
 try{await withLock(async function(){
 reloadS();
 var uidNow=cloud.session.user.id,l=getLink();
@@ -743,19 +756,23 @@ await refreshStat();afterData()})
 }catch(e){hooks.toast('Ошибка синхронизации: '+(e&&e.message||e),true)}
 finally{cloud.busy=false;cloudChanged()}}
 async function refreshStat(){if(!cloud.session||!cloud.cl)return;try{var h=await api.count('habits'),i=await api.count('ideas');cloud.stat='В облаке: привычек '+h+' · идей '+i}catch(e){cloud.stat=''}}
-function onSession(){var l=getLink();if(l&&cloud.session&&l.uid===cloud.session.user.id&&loadSnap()){refreshStat().then(cloudChanged);syncNow();return}firstSync()}
+function onSession(){if(cloud.signingOut)return;var l=getLink();if(l&&cloud.session&&l.uid===cloud.session.user.id&&loadSnap()){refreshStat().then(cloudChanged);syncNow();return}firstSync()}
 
 /* ---------- sign out ---------- */
 function wipeLocal(){resetToSeed();render('all')}
 async function cloudSignOut(){
 var l=getLink(),n=0;
+dbg('выход: начало, привязка к облаку: '+(l?'да':'нет'));
 if(linkedReady()){try{await pushNow()}catch(e){}var t0=Date.now();while(cloud.pushing&&Date.now()-t0<10000)await sleep(100);n=pendingCount()}
-var m=n>0?('Не все изменения отправлены в облако (осталось: '+n+'), возможно, нет связи. Если выйти сейчас, они будут потеряны с этого устройства (копия сохранится в браузере). Выйти и очистить данные?'):'Выйти из аккаунта? Данные на этом устройстве будут удалены, в облаке они сохранены.';
-if(!confirm(m))return;
+var m=n>0?('Не все изменения отправлены в облако (осталось: '+n+'), возможно, нет связи. Если выйти сейчас, они будут потеряны с этого устройства (копия сохранится в браузере). Выйти и очистить данные?'):'Выйти из аккаунта? Ваши данные на этом устройстве будут удалены (останутся только стандартные привычки), в облаке они сохранены, а другие устройства останутся в аккаунте.';
+if(!confirm(m)){dbg('выход: отменён');return}
 if(n>0)backup();
-try{await cloud.cl.auth.signOut()}catch(e){}
-if(l)wipeLocal();
-cloud.stat='';cloudChanged()}
+cloud.signingOut=true;clearTimeout(pt);clearTimeout(rt);
+if(l){resetToSeed();dbg('выход: данные на устройстве очищены, привычек осталось: '+S.habits.length)}
+try{await T(cloud.cl.auth.signOut({scope:'local'}),8000);dbg('выход: сессия этого устройства закрыта')}catch(e){dbg('выход: ошибка закрытия сессии '+(e&&e.message))}
+cloud.session=null;cloud.stat='';
+try{sessionStorage.setItem('habits_signout_toast','1')}catch(e){}
+if(typeof location.reload==='function')location.reload();else{render('all')}}
 
 /* ---------- status + UI ---------- */
 function hhmm(ts){var d=new Date(ts);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
@@ -773,9 +790,9 @@ if(!cloudOn())return'';
 var h="<div class='panel'><h3>Аккаунт · бета</h3>";
 if(!cloud.cl)return h+"<div class='hint' style='margin:0'>Облако недоступно: не загрузилась библиотека входа. Проверьте интернет и обновите страницу.</div></div>";
 var u=cloud.session&&cloud.session.user;
-if(!u){return h+"<div class='hint' style='margin:0 0 10px'>Сейчас данные хранятся только на этом устройстве. Войдите, чтобы сохранить их в облаке.</div><button class='btn' data-cl='google'>Войти через Google</button><div class='cl-or'>или по e-mail</div><input type='email' id='cl-mail' placeholder='you@example.com' autocomplete='email' inputmode='email'><button class='btn alt' data-cl='mail'>Получить ссылку на почту</button><div class='hint'>Ссылку из письма откройте в этом же браузере.</div><div class='msg' id='cl-msg' role='status'>"+esc(cloud.msg)+"</div></div>"}
+if(!u){return h+"<div class='hint' style='margin:0 0 10px'>Сейчас данные хранятся только на этом устройстве. Войдите, чтобы сохранить их в облаке.</div><button class='btn' data-cl='google'>Войти через Google</button><div class='cl-or'>или по e-mail</div><input type='email' id='cl-mail' placeholder='you@example.com' autocomplete='email' inputmode='email'><button class='btn alt' data-cl='mail'>Получить ссылку на почту</button><div class='hint'>Ссылку из письма откройте в этом же браузере.</div><div class='consent'>Входя, вы соглашаетесь с <a href='terms.html' target='_blank' rel='noopener'>Условиями использования</a> и <a href='privacy.html' target='_blank' rel='noopener'>Политикой конфиденциальности</a>.</div><div class='msg' id='cl-msg' role='status'>"+esc(cloud.msg)+"</div></div>"}
 var si=statusInfo();
-h+="<div style='font-weight:600;word-break:break-all'>"+esc(u.email||'аккаунт')+"</div><div class='hint' style='margin-top:4px'>"+esc(cloud.stat||'')+"</div><div class='hint' id='cl-status'>"+(cloud.busy?'Синхронизация…':esc(si?si.t:''))+"</div><button class='btn alt' data-cl='sync'>Синхронизировать сейчас</button><button class='btn alt' data-cl='out'>Выйти</button>"+(getBackup()?"<button class='btn alt' data-cl='bk'>Показать копию данных до входа</button>":'')+"</div>";
+h+="<div style='font-weight:600;word-break:break-all'>"+esc(u.email||'аккаунт')+"</div><div class='hint' style='margin-top:4px'>"+esc(cloud.stat||'')+"</div><div class='hint' id='cl-status'>"+(cloud.busy?'Синхронизация…':esc(si?si.t:''))+"</div><button class='btn alt' data-cl='sync'>Синхронизировать сейчас</button><button class='btn alt' data-cl='out'>Выйти</button>"+(getBackup()?"<button class='btn alt' data-cl='bk'>Показать копию данных до входа</button>":'')+"<details style='margin-top:12px'><summary class='hint' style='cursor:pointer'>Журнал синхронизации</summary><pre id='cl-log' style='white-space:pre-wrap;font-size:12px;color:var(--mut);margin:8px 0'>"+esc(dbgText()||'пока пусто')+"</pre><button class='btn alt' data-cl='logcopy'>Скопировать журнал</button></details></div>";
 return h};
 document.addEventListener('click',function(e){
 var t=e.target.closest&&e.target.closest('[data-cl],[data-cld]');if(!t)return;
@@ -786,6 +803,7 @@ else if(a==='mail'){var el=document.getElementById('cl-mail'),em=el?el.value.tri
 cloud.cl.auth.signInWithOtp({email:em,options:{emailRedirectTo:BACK}}).then(function(r){if(r.error)setMsg('Письмо не отправлено: '+r.error.message,1);else setMsg('Письмо отправлено на '+em+'. Откройте ссылку в этом браузере.')})}
 else if(a==='sync'){if(linkedReady()){hooks.toast('Синхронизируем…');syncNow().then(function(){var si=statusInfo();hooks.toast(si&&si.c==='ok'?'Всё сохранено ✓':'Не удалось синхронизировать',!(si&&si.c==='ok'))})}}
 else if(a==='out')cloudSignOut();
+else if(a==='logcopy'){var tx=dbgText();try{navigator.clipboard.writeText(tx).then(function(){hooks.toast('Журнал скопирован')},function(){prompt('Скопируйте журнал:',tx)})}catch(e){prompt('Скопируйте журнал:',tx)}}
 else if(a==='bk'){var b=getBackup(),ta=document.getElementById('bk');if(b&&ta){ta.value=JSON.stringify(b.data);ta.scrollIntoView({behavior:'smooth',block:'center'});hooks.toast('Копия показана в поле «Перенос данных» ниже')}}
 });
 
@@ -798,13 +816,14 @@ cloud.cl.auth.onAuthStateChange(function(ev,session){cloud.session=session;
 if(session&&(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'))setTimeout(onSession,0);
 if(ev==='SIGNED_OUT')cloud.stat='';
 setTimeout(cloudChanged,0)});
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')kick();else pushNow()});
-window.addEventListener('online',function(){kick(true)});
-window.addEventListener('focus',function(){kick()});
-window.addEventListener('storage',function(e){if(e.key==='habits_v1'&&cloud.session){reloadS();uiRefresh()}});
-setInterval(function(){if(document.visibilityState==='visible')kick(true)},60000)}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')kick(true,'вернулись в приложение');else pushNow()});
+window.addEventListener('online',function(){kick(true,'появилась сеть')});
+window.addEventListener('focus',function(){kick(false,'фокус окна')});
+window.addEventListener('storage',function(e){if(e.key==='habits_v1'){reloadS();uiRefresh()}});
+setInterval(function(){if(document.visibilityState==='visible')kick(true,'таймер')},60000)}
+try{if(sessionStorage.getItem('habits_signout_toast')){sessionStorage.removeItem('habits_signout_toast');setTimeout(function(){toast('Вы вышли из аккаунта. Данные на устройстве очищены, в облаке они сохранены')},500)}}catch(e){}
 window.__cloud={cloud:cloud,api:api,hooks:hooks,firstSync:firstSync,uploadLocal:uploadLocal,downloadCloud:downloadCloud,mergeLocal:mergeLocal,reloadS:reloadS,reid:reid,habitRows:habitRows,ideaRows:ideaRows,logRows:logRows,stateRow:stateRow,isPristine:isPristine,wipeLocal:wipeLocal,getLink:getLink,getBackup:getBackup,localSummary:localSummary,
-pushNow:pushNow,pullNow:pullNow,syncNow:syncNow,pendingCount:pendingCount,loadSnap:loadSnap,hookSave:hookSave,statusInfo:statusInfo,schedulePush:schedulePush,cloudSignOut:cloudSignOut};
+dbgText:dbgText,T:T,pushNow:pushNow,pullNow:pullNow,syncNow:syncNow,pendingCount:pendingCount,loadSnap:loadSnap,hookSave:hookSave,statusInfo:statusInfo,schedulePush:schedulePush,cloudSignOut:cloudSignOut};
 })();
 
 </script>
